@@ -4,7 +4,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app.database import create_db_and_tables, session_scope
-from app.api import auth, transactions, budgets, reports, accounts, sync, partials
+from app.api import auth, transactions, budgets, reports, accounts, sync, partials, categories
 from datetime import datetime
 import os
 import logging
@@ -139,6 +139,7 @@ app.include_router(reports.router)
 app.include_router(accounts.router)
 app.include_router(sync.router)
 app.include_router(partials.router)
+app.include_router(categories.router)
 
 
 @app.get("/")
