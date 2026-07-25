@@ -78,7 +78,7 @@ This is implemented in `app/sync/`:
 
 ```bash
 # Actual Budget server
-ACTUAL_API_URL=https://budget.example.com
+ACTUAL_API_URL=https://actual-server:5006
 ACTUAL_API_PASSWORD=your-password
 ACTUAL_BUDGET_ID=My-Finances          # Budget name or fileId UUID
 
@@ -127,10 +127,10 @@ app/
 └── tasks/            # Celery background tasks
 ```
 
-## Deployment (Unraid + Cloudflare Zero Trust)
+## Deployment
 
 1. Build production image: `docker build -t actual-frontend .`
-2. Deploy via Unraid Docker Compose
+2. Deploy via Docker Compose
 3. Configure Cloudflare Tunnel to port 80
 4. No SSL needed on app — Cloudflare handles it
 
