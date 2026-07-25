@@ -1,0 +1,48 @@
+<div x-data="{ email: '', password: '', error: '', loading: false }"
+     class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-950 to-primary-800 p-4">
+    <div class="w-full max-w-sm">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-white/10 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="wallet" class="w-8 h-8 text-white"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-white">Actual Mobile</h1>
+            <p class="text-primary-200 text-sm mt-1">Your budget, everywhere</p>
+        </div>
+
+        <!-- Login Form -->
+        <form @submit.prevent="
+            loading = true; error = '';
+            const ok = await $store.auth.login(email, password);
+            if (!ok) { error = 'Invalid email or password'; }
+            loading = false;
+        " class="bg-white dark:bg-surface-800 rounded-2xl shadow-2xl p-6 space-y-4">
+
+            <div>
+                <label class="block text-sm font-medium mb-1.5 text-surface-600 dark:text-surface-300">Email</label>
+                <input type="email" x-model="email" required autocomplete="email"
+                       class="w-full px-4 py-3 rounded-xl border border-surface-200 dark:border-surface-600 bg-surface-50 dark:bg-surface-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition"
+                       placeholder="you@example.com">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1.5 text-surface-600 dark:text-surface-300">Password</label>
+                <input type="password" x-model="password" required autocomplete="current-password"
+                       class="w-full px-4 py-3 rounded-xl border border-surface-200 dark:border-surface-600 bg-surface-50 dark:bg-surface-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition"
+                       placeholder="••••••••">
+            </div>
+
+            <div x-show="error" x-text="error" class="text-red-500 text-sm text-center bg-red-50 dark:bg-red-900/20 py-2 rounded-lg"></div>
+
+            <button type="submit" :disabled="loading"
+                    class="w-full py-3 bg-primary-600 hover:bg-primary-700 disabled:bg-primary-400 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2">
+                <span x-show="loading" class="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span>
+                <span x-text="loading ? 'Signing in...' : 'Sign In'"></span>
+            </button>
+        </form>
+
+        <p class="text-center text-primary-200 text-xs mt-6">
+            Self-hosted budget tracker • <a href="https://actualbudget.org" class="underline">actualbudget.org</a>
+        </p>
+    </div>
+</div>

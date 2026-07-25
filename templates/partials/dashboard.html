@@ -1,0 +1,92 @@
+<!-- Dashboard Partial -->
+<div class="p-4 space-y-6">
+    <!-- Greeting -->
+    <div>
+        <h2 class="text-xl font-bold">Good {{ 'morning' if now().hour < 12 else 'afternoon' if now().hour < 18 else 'evening' }} 👋</h2>
+        <p class="text-surface-500 text-sm">Here's your budget overview</p>
+    </div>
+
+    <!-- Total Balance Card -->
+    <div class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-6 text-white shadow-lg">
+        <p class="text-primary-200 text-sm font-medium">Total Balance</p>
+        <p class="text-3xl font-bold mt-1">${{ "%.2f" | format(total_balance / 100) }}</p>
+        <div class="flex items-center gap-4 mt-4 text-sm">
+            <div class="flex items-center gap-1.5">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+                <span>{{ accounts | length }} accounts</span>
+            </div>
+            {% if uncategorized_count > 0 %}
+            <div class="flex items-center gap-1.5 text-yellow-200">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span>{{ uncategorized_count }} uncategorized</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-2 gap-3">
+        <a href="#" @click.prevent="$dispatch('navigate', 'transactions')"
+           class="bg-white dark:bg-surface-800 rounded-xl p-4 shadow-sm border border-surface-100 dark:border-surface-700 flex items-center gap-3 hover:shadow-md transition">
+            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="search" class="w-5 h-5 text-blue-600"></i>
+            </div>
+            <div>
+                <p class="font-medium text-sm">Transactions</p>
+                <p class="text-xs text-surface-400">Browse & search</p>
+            </div>
+        </a>
+        <a href="#" @click.prevent="$dispatch('navigate', 'budgets')"
+           class="bg-white dark:bg-surface-800 rounded-xl p-4 shadow-sm border border-surface-100 dark:border-surface-700 flex items-center gap-3 hover:shadow-md transition">
+            <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="envelope" class="w-5 h-5 text-green-600"></i>
+            </div>
+            <div>
+                <p class="font-medium text-sm">Budgets</p>
+                <p class="text-xs text-surface-400">Envelope view</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Account Balances -->
+    <div>
+        <h3 class="font-semibold text-sm text-surface-500 uppercase tracking-wide mb-3">Accounts</h3>
+        <div class="space-y-2">
+            {% for account in accounts %}
+            <div class="bg-white dark:bg-surface-800 rounded-xl p-4 shadow-sm border border-surface-100 dark:border-surface-700 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center
+                        {% if account.type in ['checking', 'savings'] %}bg-blue-100 dark:bg-blue-900/30
+                        {% elif account.type == 'credit' %}bg-red-100 dark:bg-red-900/30
+                        {% elif account.type == 'investment' %}bg-purple-100 dark:bg-purple-900/30
+                        {% else %}bg-surface-100 dark:bg-surface-700{% endif %}">
+                        <i data-lucide="{% if account.type == 'checking' %}landmark{% elif account.type == 'savings' %}piggy-bank{% elif account.type == 'credit' %}credit-card{% elif account.type == 'investment' %}trending-up{% else %}wallet{% endif %}"
+                           class="w-5 h-5 {% if account.type in ['checking', 'savings'] %}text-blue-600{% elif account.type == 'credit' %}text-red-600{% elif account.type == 'investment' %}text-purple-600{% else %}text-surface-500{% endif %}"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-sm">{{ account.name }}</p>
+                        <p class="text-xs text-surface-400 capitalize">{{ account.type }}</p>
+                    </div>
+                </div>
+                <p class="font-semibold {% if account.balance >= 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                    ${{ "%.2f" | format(account.balance / 100) }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if uncategorized_count > 0 %}
+    <!-- Uncategorized Alert -->
+    <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-yellow-600 mt-0.5"></i>
+        <div>
+            <p class="font-medium text-sm text-yellow-800 dark:text-yellow-200">{{ uncategorized_count }} uncategorized transactions</p>
+            <p class="text-xs text-yellow-600 dark:text-yellow-400 mt-1">Categorize them to get accurate budget tracking.</p>
+            <a href="#" @click.prevent="$dispatch('navigate', 'transactions')" class="text-xs font-medium text-yellow-700 dark:text-yellow-300 underline mt-2 inline-block">
+                Review now →
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>

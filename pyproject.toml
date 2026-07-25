@@ -1,0 +1,67 @@
+[project]
+name = "actual-frontend"
+version = "0.1.0"
+description = "Self-hosted mobile-first frontend for Actual Budget"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.110,<0.116",
+    "sqlmodel>=0.0.21",
+    "pydantic-settings>=2.3",
+    "python-jose[cryptography]>=3.3",
+    "passlib[bcrypt]>=1.7",
+    "bcrypt<4.1",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+    "celery>=5.3",
+    "redis>=5.0",
+    "alembic>=1.13",
+    "pandas>=2.2",
+    "plotly>=5.20",
+    "jinja2>=3.1",
+    "httpx[http2]>=0.27",
+    "tenacity>=8.2",
+    "pydantic[email]>=2.7",
+    "python-dotenv>=1.0",
+    "cryptography>=42.0",
+    "apscheduler>=3.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "httpx>=0.27",
+    "ruff>=0.4",
+    "mypy>=1.9",
+    "pre-commit>=3.6",
+]
+prod = [
+    "gunicorn>=21.2",
+    "psycopg2-binary>=2.9",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "UP", "W"]
+ignore = ["E501", "UP006", "UP007"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,59 @@
+<!-- Sync Logs Partial -->
+<div class="p-4 space-y-3">
+    <div class="flex items-center justify-between mb-2">
+        <h3 class="font-semibold">Sync History</h3>
+        <button onclick="htmx.ajax('GET', '/api/sync/logs', {target: '#sync-logs-container', swap: 'innerHTML'})"
+                class="text-xs text-primary-600 hover:text-primary-700">Refresh</button>
+    </div>
+
+    {% if logs %}
+    <div class="space-y-2">
+        {% for log in logs %}
+        <div class="bg-white dark:bg-surface-800 rounded-xl p-3 shadow-sm border border-surface-100 dark:border-surface-700">
+            <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-2">
+                    {% if log.status == 'success' %}
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    <span class="text-sm font-medium text-green-700 dark:text-green-400">Success</span>
+                    {% elif log.status == 'failed' %}
+                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                    <span class="text-sm font-medium text-red-700 dark:text-red-400">Failed</span>
+                    {% else %}
+                    <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+                    <span class="text-sm font-medium text-yellow-700 dark:text-yellow-400">Running</span>
+                    {% endif %}
+                </div>
+                <span class="text-xs text-surface-400">
+                    {{ log.started_at.strftime('%b %d, %H:%M') if log.started_at else '' }}
+                </span>
+            </div>
+
+            {% if log.status == 'success' %}
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-surface-500">
+                {% if log.accounts_synced %}<span>{{ log.accounts_synced }} accounts</span>{% endif %}
+                {% if log.transactions_synced %}<span>{{ log.transactions_synced }} transactions</span>{% endif %}
+                {% if log.budgets_synced %}<span>{{ log.budgets_synced }} budgets</span>{% endif %}
+                {% if log.categories_synced %}<span>{{ log.categories_synced }} categories</span>{% endif %}
+            </div>
+            {% endif %}
+
+            {% if log.error %}
+            <p class="text-xs text-red-500 mt-1">{{ log.error }}</p>
+            {% endif %}
+
+            {% if log.completed_at and log.started_at %}
+            <p class="text-xs text-surface-400 mt-1">
+                Took {{ ((log.completed_at - log.started_at).total_seconds() | round(1)) }}s
+            </p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-8">
+        <i data-lucide="clock" class="w-10 h-10 text-surface-300 mx-auto mb-3"></i>
+        <p class="text-surface-500 text-sm">No sync history yet.</p>
+        <p class="text-surface-400 text-xs mt-1">Run a sync to see results here.</p>
+    </div>
+    {% endif %}
+</div>
